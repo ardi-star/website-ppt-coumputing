@@ -1,0 +1,447 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    background: #0a0a0a;
+}
+
+/* Background Video */
+#bgVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, 
+        rgba(10, 10, 20, 0.9) 0%, 
+        rgba(20, 20, 40, 0.8) 50%, 
+        rgba(10, 10, 20, 0.95) 100%);
+    z-index: -1;
+}
+
+/* Presentation Container */
+.presentation {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+/* Slide Base Styles - PERFECT CENTERING */
+.slide {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transform: translateX(50px) scale(0.95);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 60px 40px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+/* SLIDE 1 - CYBER TITLE ANIMATION SPECTACULAR */
+.intro {
+    background: linear-gradient(135deg, 
+        rgba(102, 126, 234, 0.1) 0%, 
+        rgba(118, 75, 162, 0.1) 50%, 
+        rgba(102, 126, 234, 0.1) 100%);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+        0 0 50px rgba(102, 126, 234, 0.3),
+        inset 0 0 50px rgba(255, 255, 255, 0.05);
+}
+
+.cyber-title {
+    font-size: clamp(3rem, 8vw, 8rem);
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+}
+
+.cyber-title span {
+    display: inline-block;
+    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #f5576c);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: 
+        cyberGlow 2s ease-in-out infinite alternate,
+        textShimmer 3s linear infinite,
+        float3D 6s ease-in-out infinite;
+    transform-origin: center;
+    opacity: 0;
+}
+
+.cyber-title span.animate {
+    opacity: 1;
+    animation: 
+        cyberGlow 2s ease-in-out infinite alternate,
+        textShimmer 3s linear infinite,
+        float3D 6s ease-in-out infinite,
+        slideInUp 0.8s ease-out forwards;
+}
+
+@keyframes cyberGlow {
+    0% { filter: drop-shadow(0 0 5px #667eea); }
+    100% { filter: drop-shadow(0 0 20px #764ba2); }
+}
+
+@keyframes textShimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+}
+
+@keyframes float3D {
+    0%, 100% { transform: translateY(0px) rotateX(0deg); }
+    50% { transform: translateY(-10px) rotateX(5deg); }
+}
+
+@keyframes slideInUp {
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Subtitle & Description */
+.subtitle {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    color: #fff;
+    margin-bottom: 20px;
+    font-weight: 600;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    animation: pulseGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+    0% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+    100% { text-shadow: 0 0 30px rgba(102, 126, 234, 0.8); }
+}
+
+.desc {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 800px;
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+/* Common Slide Content */
+.slide h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    background: linear-gradient(135deg, #fff 0%, #e0e0e0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 30px;
+    font-weight: 800;
+}
+
+.slide p {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 30px;
+    max-width: 900px;
+    line-height: 1.7;
+}
+
+.slide ul {
+    max-width: 900px;
+    text-align: left;
+    font-size: 1.3rem;
+    line-height: 1.8;
+}
+
+.slide li {
+    margin-bottom: 18px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    border-left: 4px solid #667eea;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.slide li:hover {
+    transform: translateX(10px);
+    background: rgba(102, 126, 234, 0.1);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+}
+
+.slide li::before {
+    content: "✦";
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #667eea;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Title Box */
+.title-box {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.icon-box {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: white;
+    box-shadow: 
+        0 15px 35px rgba(102, 126, 234, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+/* Navigation Styles */
+.nav {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 18px 30px;
+    border-radius: 50px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.nav button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav button:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.6);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.nav button:active:not(:disabled) {
+    transform: translateY(-1px) scale(1.02);
+}
+
+.nav button:disabled {
+    background: #555;
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
+}
+
+.nav button i {
+    margin: 0 8px;
+    transition: transform 0.3s ease;
+}
+
+.nav button:hover i {
+    transform: scale(1.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .presentation {
+        padding: 20px;
+    }
+    
+    .nav {
+        bottom: 20px;
+        padding: 12px 20px;
+        gap: 10px;
+    }
+    
+    .nav button {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+    
+    .title-box {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+}
+
+/* SLIDE 2 - FIX TEXT OVERFLOW & READABILITY */
+.slide:nth-child(2) {
+    padding: 40px 30px !important; /* Lebih banyak ruang */
+}
+
+.slide:nth-child(2) h1 {
+    margin-bottom: 25px;
+    font-size: clamp(2.2rem, 5vw, 3.8rem) !important;
+}
+
+.slide:nth-child(2) p {
+    font-size: 1.2rem !important;
+    max-width: 700px !important;
+    margin-bottom: 25px !important;
+    line-height: 1.6 !important;
+}
+
+/* UL LIST - BETTER WRAPPING & READABILITY */
+.slide ul {
+    max-width: 750px !important; /* Dibatasi lebih ketat */
+    text-align: left;
+    font-size: 1.1rem !important; /* Ukuran lebih kecil tapi readable */
+    line-height: 1.7 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.slide li {
+    margin-bottom: 0 !important; /* Hapus margin bottom */
+    padding: 15px 25px !important; /* Padding lebih besar */
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-radius: 15px !important;
+    backdrop-filter: blur(15px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-left: 5px solid #667eea !important;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    word-wrap: break-word !important;
+    hyphens: auto !important;
+    min-height: 24px !important;
+    display: flex;
+    align-items: center;
+}
+
+/* Text wrapping yang sempurna */
+.slide li {
+    word-break: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+/* Icon positioning fixed */
+.slide li::before {
+    content: "✦" !important;
+    position: absolute !important;
+    left: 15px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    color: #667eea !important;
+    font-size: 1rem !important;
+    font-weight: bold !important;
+    z-index: 2 !important;
+    flex-shrink: 0;
+}
+
+/* Text content di dalam li */
+.slide li > span {
+    margin-left: 10px;
+    flex: 1;
+}
+
+/* Hover effect tetap smooth */
+.slide li:hover {
+    transform: translateX(8px) !important;
+    background: rgba(102, 126, 234, 0.15) !important;
+    box-shadow: 
+        0 12px 35px rgba(102, 126, 234, 0.25),
+        0 0 0 1px rgba(102, 126, 234, 0.2) !important;
+    border-left-color: #764ba2 !important;
+}
+
+/* RESPONSIVE untuk mobile */
+@media (max-width: 768px) {
+    .slide ul {
+        max-width: 95% !important;
+        font-size: 1rem !important;
+        gap: 10px !important;
+    }
+    
+    .slide li {
+        padding: 12px 20px !important;
+        font-size: 1rem !important;
+    }
+    
+    .slide:nth-child(2) {
+        padding: 30px 20px !important;
+    }
+    
+    .slide:nth-child(2) h1 {
+        font-size: clamp(1.8rem, 7vw, 2.5rem) !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .slide li {
+        padding: 12px 18px !important;
+        font-size: 0.95rem !important;
+    }
+    
+    .slide ul {
+        max-width: 100% !important;
+        gap: 8px !important;
+    }
+}
